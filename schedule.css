@@ -1,0 +1,83 @@
+<section class="enroll-section">
+
+    <div class="enroll-card">
+
+        <div class="enroll-info">
+
+            <span class="badge">PASADENA DANCE SCHOOL</span>
+
+            <h2>Запис на пробне заняття</h2>
+
+            <p>
+                Залиште свої контакти, і ми підберемо для вас
+                стиль, групу та викладача.
+            </p>
+
+            <div class="advantages-list">
+                <div>✓ Перше знайомство зі школою</div>
+                <div>✓ Підбір групи за віком</div>
+                <div>✓ Консультація викладача</div>
+                <div>✓ Зручний розклад</div>
+            </div>
+
+        </div>
+
+        <!-- ФОРМА -->
+        <form class="enroll-form">
+
+            <div class="field">
+                <label>Ваше ім’я</label>
+                <input
+                    type="text"
+                    placeholder="Введіть ім'я"
+                    [(ngModel)]="name"
+                    name="name"
+                    required>
+            </div>
+
+            <div class="field">
+                <label>Телефон</label>
+                <input
+                    type="tel"
+                    placeholder="+380"
+                    [(ngModel)]="phone"
+                    name="phone"
+                    required>
+            </div>
+
+            <div class="field">
+                <label>Email</label>
+                <input
+                    type="email"
+                    placeholder="example@gmail.com"
+                    [(ngModel)]="email"
+                    name="email">
+            </div>
+
+            <div class="field">
+                <label>Напрям</label>
+
+                <select [(ngModel)]="style" name="style">
+                    <option value="">Оберіть стиль</option>
+                    <option value="Hip-Hop">Hip-Hop</option>
+                    <option value="House">House</option>
+                    <option value="Break Dance">Break Dance</option>
+                    <option value="Waacking">Waacking</option>
+                    <option value="High Heels">High Heels</option>
+                    <option value="Jazz Funk">Jazz Funk</option>
+                    <option value="Vogue">Vogue</option>
+                    <option value="K-Pop">K-Pop</option>
+                    <option value="Contemporary">Contemporary</option>
+                </select>
+            </div>
+
+            <!-- ВАЖНАЯ КНОПКА -->
+            <button type="button" (click)="register()">
+                Записатися на заняття
+            </button>
+
+        </form>
+
+    </div>
+
+</section>

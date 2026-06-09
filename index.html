@@ -1,0 +1,198 @@
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { RouterLink } from '@angular/router';
+
+interface Lesson {
+  style: string;
+  time: string;
+  level: string;
+}
+
+@Component({
+  selector: 'app-schedule',
+  standalone: true,
+  imports: [CommonModule, RouterLink],
+  templateUrl: './schedule.html',
+  styleUrl: './schedule.css'
+})
+export class Schedule {
+
+  activeDay: keyof typeof this.schedule = 'ПН';
+
+  schedule = {
+
+    'ПН': [
+      { style: 'Hip-Hop Kids', time: '16:00 - 17:00', level: 'Beginner' },
+      { style: 'Contemporary Kids', time: '16:00 - 17:00', level: 'Beginner' },
+      { style: 'Hip-Hop Teens', time: '17:00 - 18:30', level: 'Intermediate' },
+      { style: 'House', time: '17:30 - 19:00', level: 'Beginner' },
+      { style: 'K-Pop', time: '18:00 - 19:30', level: 'Intermediate' },
+      { style: 'Jazz Funk', time: '19:00 - 20:30', level: 'Intermediate' },
+      { style: 'High Heels', time: '19:30 - 21:00', level: 'Advanced' },
+      { style: 'Vogue', time: '20:00 - 21:30', level: 'Advanced' }
+    ],
+
+    'ВТ': [
+      { style: 'Break Dance', time: '16:00 - 17:30', level: 'Beginner' },
+      { style: 'Hip-Hop Kids', time: '16:30 - 17:30', level: 'Beginner' },
+      { style: 'Waacking', time: '17:00 - 18:30', level: 'Intermediate' },
+      { style: 'K-Pop', time: '17:30 - 19:00', level: 'Intermediate' },
+      { style: 'Contemporary', time: '18:00 - 19:30', level: 'Intermediate' },
+      { style: 'Jazz Funk', time: '18:30 - 20:00', level: 'Advanced' },
+      { style: 'High Heels', time: '19:00 - 20:30', level: 'Advanced' },
+      { style: 'Vogue', time: '20:00 - 21:30', level: 'Advanced' }
+    ],
+
+    'СР': [
+      { style: 'Hip-Hop Kids', time: '16:00 - 17:00', level: 'Beginner' },
+      { style: 'House', time: '16:30 - 18:00', level: 'Beginner' },
+      { style: 'Break Dance', time: '17:00 - 18:30', level: 'Intermediate' },
+      { style: 'Hip-Hop Teens', time: '17:30 - 19:00', level: 'Intermediate' },
+      { style: 'K-Pop', time: '18:00 - 19:30', level: 'Intermediate' },
+      { style: 'Jazz Funk', time: '19:00 - 20:30', level: 'Advanced' },
+      { style: 'High Heels', time: '19:30 - 21:00', level: 'Advanced' },
+      { style: 'Vogue', time: '20:00 - 21:30', level: 'Advanced' }
+    ],
+
+    'ЧТ': [
+      { style: 'Contemporary Kids', time: '16:00 - 17:00', level: 'Beginner' },
+      { style: 'House', time: '16:30 - 18:00', level: 'Beginner' },
+      { style: 'Waacking', time: '17:00 - 18:30', level: 'Intermediate' },
+      { style: 'Hip-Hop', time: '17:30 - 19:00', level: 'Intermediate' },
+      { style: 'K-Pop', time: '18:00 - 19:30', level: 'Intermediate' },
+      { style: 'Jazz Funk', time: '19:00 - 20:30', level: 'Advanced' },
+      { style: 'High Heels', time: '19:30 - 21:00', level: 'Advanced' },
+      { style: 'Vogue', time: '20:00 - 21:30', level: 'Advanced' }
+    ],
+
+    'ПТ': [
+      { style: 'Hip-Hop Kids', time: '16:00 - 17:00', level: 'Beginner' },
+      { style: 'Break Dance', time: '16:30 - 18:00', level: 'Intermediate' },
+      { style: 'Hip-Hop Teens', time: '17:00 - 18:30', level: 'Intermediate' },
+      { style: 'House', time: '17:30 - 19:00', level: 'Intermediate' },
+      { style: 'K-Pop', time: '18:00 - 19:30', level: 'Intermediate' },
+      { style: 'Jazz Funk', time: '19:00 - 20:30', level: 'Advanced' },
+      { style: 'High Heels', time: '19:30 - 21:00', level: 'Advanced' },
+      { style: 'Vogue', time: '20:00 - 21:30', level: 'Advanced' }
+    ],
+
+    'СБ': [
+      { style: 'Hip-Hop Kids', time: '10:00 - 11:00', level: 'Beginner' },
+      { style: 'Contemporary', time: '11:00 - 12:30', level: 'Intermediate' },
+      { style: 'Break Dance', time: '12:00 - 13:30', level: 'Intermediate' },
+      { style: 'House', time: '13:00 - 14:30', level: 'Intermediate' },
+      { style: 'K-Pop', time: '14:00 - 15:30', level: 'Intermediate' },
+      { style: 'Jazz Funk', time: '15:00 - 16:30', level: 'Advanced' },
+      { style: 'High Heels', time: '16:00 - 17:30', level: 'Advanced' },
+      { style: 'Vogue', time: '17:00 - 18:30', level: 'Advanced' }
+    ],
+
+    'НД': []
+  };
+
+  selectDay(day: keyof typeof this.schedule) {
+    this.activeDay = day;
+  }
+
+  get lessons() {
+    return this.schedule[this.activeDay];
+  }
+
+  quizStep = 0;
+
+scores: any = {
+  hiphop: 0,
+  house: 0,
+  breakdance: 0,
+  waacking: 0,
+  heels: 0,
+  jazzfunk: 0,
+  vogue: 0,
+  kpop: 0,
+  contemporary: 0
+};
+
+result: any = null;
+
+answer(styles: string[]) {
+
+  styles.forEach(style => {
+    this.scores[style]++;
+  });
+
+  this.quizStep++;
+
+  if (this.quizStep === 4) {
+    this.calculateResult();
+  }
+}
+
+calculateResult() {
+
+  const winner = Object.keys(this.scores).reduce((a, b) =>
+    this.scores[a] > this.scores[b] ? a : b
+  );
+
+  const results: any = {
+
+    hiphop: {
+      title: 'Hip-Hop',
+      text: 'Ти любиш свободу, драйв та енергію.'
+    },
+
+    house: {
+      title: 'House',
+      text: 'Тобі подобається ритм, швидкість та легкість рухів.'
+    },
+
+    breakdance: {
+      title: 'Break Dance',
+      text: 'Трюки та виклики — твоя стихія.'
+    },
+
+    waacking: {
+      title: 'Waacking',
+      text: 'Ти яскрава особистість та любиш сцену.'
+    },
+
+    heels: {
+      title: 'High Heels',
+      text: 'Впевненість і стиль — це про тебе.'
+    },
+
+    jazzfunk: {
+      title: 'Jazz Funk',
+      text: 'Любиш шоу та яскраву хореографію.'
+    },
+
+    vogue: {
+      title: 'Vogue',
+      text: 'Артистизм і самовираження — твоя сильна сторона.'
+    },
+
+    kpop: {
+      title: 'K-Pop',
+      text: 'Любиш сучасні тренди та командні постановки.'
+    },
+
+    contemporary: {
+      title: 'Contemporary',
+      text: 'Ти виражаєш емоції через рух.'
+    }
+
+  };
+
+  this.result = results[winner];
+}
+
+restartQuiz() {
+
+  this.quizStep = 0;
+  this.result = null;
+
+  Object.keys(this.scores).forEach(key => {
+    this.scores[key] = 0;
+  });
+}
+}
+
